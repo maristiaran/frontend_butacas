@@ -1,10 +1,10 @@
-import { InMemoryApiClient } from '../types/api'
+import { FetchApiClient } from '../api/FetchApiClient'
 
-let sharedClient: InMemoryApiClient | null = null
+let sharedClient: FetchApiClient | null = null
 
 export function useApiClient() {
   if (!sharedClient) {
-    sharedClient = new InMemoryApiClient()
+    sharedClient = new FetchApiClient()
   }
 
   return sharedClient
